@@ -1,0 +1,531 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+:root {
+    --primary-color: #111111;
+    --secondary-color: #FAFAFA;
+    --accent-color: #FFD15C; /* Elegant yellow from reference */
+    --text-dark: #1A1A1A;
+    --text-muted: #888888;
+    --border-light: #EAEAEA;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-dark);
+    background-color: var(--secondary-color);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    padding-bottom: 70px; /* Space for mobile nav */
+}
+
+h1, h2, h3, h4, h5, h6, .font-heading {
+    font-family: var(--font-heading);
+}
+
+.font-body {
+    font-family: var(--font-body);
+}
+
+.tracking-wide {
+    letter-spacing: 1.5px;
+}
+
+/* Navbar */
+.navbar {
+    transition: all 0.3s ease;
+    min-height: 60px; /* Reduced min-height */
+}
+
+.brand-logo {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--primary-color) !important;
+    letter-spacing: 3px;
+    font-family: var(--font-heading);
+}
+
+.cart-icon {
+    position: relative;
+    cursor: pointer;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -5px;
+    right: -10px;
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 50%;
+    padding: 0.15rem 0.4rem;
+    font-size: 0.65rem;
+    font-weight: 600;
+}
+
+/* Buttons */
+.btn-primary-yellow {
+    background-color: var(--accent-color);
+    color: #111;
+    padding: 12px 30px;
+    border-radius: 4px;
+    border: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary-yellow:hover {
+    background-color: #e6b847;
+    color: #111;
+}
+
+.btn-dark {
+    background-color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    color: white;
+    border-radius: 4px;
+}
+
+.btn-dark:hover {
+    background-color: #000;
+    color: white;
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    background: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;
+    margin-top: 70px;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to right, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 100%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+}
+
+/* Filter Pills */
+.pill-filter-container::-webkit-scrollbar {
+    display: none;
+}
+.pill-filter-container {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.btn-pill {
+    background: white;
+    border: 1px solid var(--border-light);
+    color: var(--text-dark);
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+.btn-pill.active {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+/* Product Cards (Minimalist Flat) */
+.product-card-flat {
+    border: 1px solid var(--border-light, #EBEBEB);
+    padding: 12px;
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.product-card-flat:hover {
+    border-color: var(--primary-color, #CCCCCC);
+}
+
+.product-card-flat .product-img-wrapper {
+    position: relative;
+    overflow: hidden;
+    padding-top: 130%; /* Aspect Ratio */
+    background-color: #EBEBEB; /* Light gray backdrop */
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+.product-card-flat .product-img-wrapper img {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.product-card-flat:hover .product-img-wrapper img {
+    transform: scale(1.03);
+}
+
+.card-title {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 2px;
+    color: var(--text-dark);
+}
+
+.card-category {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.card-price {
+    color: #c49942; /* Darker yellow/gold for text readability */
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+/* Bento Grid */
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-gap: 15px;
+    grid-auto-rows: 200px;
+}
+
+.bento-item {
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+}
+
+.bento-item h3, .bento-item h4, .bento-item h5 {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+.bento-item.large {
+    grid-column: 1 / -1;
+    grid-row: span 2;
+}
+
+.bento-item.wide {
+    grid-column: 1 / -1;
+}
+
+@media (min-width: 768px) {
+    .bento-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    .bento-item.large {
+        grid-column: span 2;
+        grid-row: span 2;
+    }
+    .bento-item.wide {
+        grid-column: span 4;
+    }
+}
+
+/* Modal Styling */
+.color-swatch {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: 1px solid var(--border-light);
+    cursor: pointer;
+    position: relative;
+}
+
+.color-swatch.active::after {
+    content: '';
+    position: absolute;
+    top: -4px; left: -4px; right: -4px; bottom: -4px;
+    border: 1px solid var(--primary-color);
+    border-radius: 50%;
+}
+
+.size-pill {
+    width: 50px;
+    height: 40px;
+    border-radius: 30px;
+    border: 1px solid var(--border-light);
+    background: white;
+    color: var(--text-dark);
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.size-pill.active {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: transparent;
+    color: var(--primary-color);
+    box-shadow: none;
+    font-weight: 600;
+}
+
+.accordion-button:focus {
+    box-shadow: none;
+}
+
+/* Cart Offcanvas */
+.cart-item {
+    display: flex;
+    align-items: flex-start;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.cart-item-img {
+    width: 80px;
+    height: 100px;
+    object-fit: cover;
+    margin-right: 15px;
+    border-radius: 4px;
+    background-color: #EBEBEB;
+}
+
+.qty-controls {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border-light);
+    border-radius: 2px;
+    width: fit-content;
+}
+
+.qty-btn {
+    border: none;
+    background: transparent;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-muted);
+}
+
+.qty-input {
+    width: 30px;
+    text-align: center;
+    border: none;
+    font-size: 0.85rem;
+    background: transparent;
+}
+
+.remove-btn {
+    color: var(--text-muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 0;
+}
+.remove-btn:hover {
+    color: var(--primary-color);
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    z-index: 1030;
+}
+
+.bottom-nav .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    transition: color 0.3s ease;
+}
+
+.bottom-nav .nav-item i {
+    font-size: 1.2rem;
+    margin-bottom: 4px;
+}
+
+.bottom-nav .nav-item.active {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+@media (min-width: 768px) {
+    body {
+        padding-bottom: 0;
+    }
+}
+
+/* --- New Feature: Dark Theme --- */
+body.dark-theme {
+    --primary-color: #FAFAFA;
+    --secondary-color: #111111;
+    --text-dark: #F5F5F5;
+    --text-muted: #AAAAAA;
+    --border-light: #333333;
+}
+
+body.dark-theme .navbar,
+body.dark-theme .offcanvas,
+body.dark-theme .modal-content,
+body.dark-theme .bottom-nav {
+    background-color: var(--secondary-color) !important;
+    border-color: var(--border-light) !important;
+}
+
+body.dark-theme .btn-dark {
+    background-color: #FAFAFA;
+    color: #111111;
+    border-color: #FAFAFA;
+}
+
+body.dark-theme .btn-dark:hover {
+    background-color: #CCCCCC;
+}
+
+body.dark-theme .text-dark {
+    color: #FAFAFA !important;
+}
+
+body.dark-theme .border-dark {
+    border-color: #FAFAFA !important;
+}
+
+body.dark-theme .bg-white {
+    background-color: var(--secondary-color) !important;
+}
+
+body.dark-theme .bg-light {
+    background-color: #1A1A1A !important;
+}
+
+body.dark-theme input.form-control {
+    color: var(--text-dark);
+}
+
+body.dark-theme input.form-control::placeholder {
+    color: var(--text-muted);
+}
+
+/* Navbar Action Icons Hover */
+.action-icon {
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+.action-icon:hover {
+    transform: scale(1.1);
+    color: var(--accent-color) !important;
+}
+
+body.dark-theme .btn-pill {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    border-color: var(--border-light);
+}
+
+body.dark-theme .btn-pill.active {
+    background-color: var(--text-dark);
+    color: var(--secondary-color);
+    border-color: var(--text-dark);
+}
+
+body.dark-theme .text-muted {
+    color: var(--text-muted) !important;
+}
+
+/* Smart Logo Blending & Cropping */
+.brand-logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    height: 60px; /* Reduced height to make it smaller */
+    width: 200px; /* Reduced width */
+    overflow: hidden; /* This is the secret to crop */
+    margin-left: -20px; /* Pull it slightly to the left to align better */
+}
+
+.navbar-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: scale(3.5) translateY(-2%); /* Maintain zoom to eliminate the empty space */
+    transform-origin: center;
+    /* Light mode: Invert to make text black and background white, then multiply to remove white */
+    filter: invert(1);
+    mix-blend-mode: multiply;
+    transition: all 0.3s ease;
+}
+
+body.dark-theme .navbar-logo {
+    /* Dark mode: Screen removes black background and keeps white text */
+    filter: none;
+    mix-blend-mode: screen;
+}
+
+body.dark-theme .cart-badge {
+    color: var(--secondary-color);
+}
+
+/* Offcanvas text color fix for dark mode */
+body.dark-theme .offcanvas {
+    color: var(--text-dark);
+}
+
+body.dark-theme .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* Custom scrollbar for dark mode */
+body.dark-theme ::-webkit-scrollbar {
+    width: 8px;
+}
+body.dark-theme ::-webkit-scrollbar-track {
+    background: var(--secondary-color);
+}
+body.dark-theme ::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 4px;
+}
+body.dark-theme ::-webkit-scrollbar-thumb:hover {
+    background: #777;
+}
+
+body.dark-theme .qty-input,
+body.dark-theme .qty-btn {
+    color: var(--text-dark);
+}
